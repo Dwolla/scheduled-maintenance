@@ -1,7 +1,7 @@
 ThisBuild / organization := "com.dwolla"
 ThisBuild / homepage := Some(url("https://github.com/Dwolla/scheduled-maintenance"))
 ThisBuild / licenses += ("MIT", url("https://opensource.org/licenses/MIT"))
-ThisBuild / scalaVersion := "2.13.8"
+ThisBuild / scalaVersion := "2.13.18"
 ThisBuild / developers := List(
   Developer(
     "bpholt",
@@ -60,11 +60,8 @@ lazy val `scheduled-maintenance` = (project in file("core"))
     scalaJSUseMainModuleInitializer := true,
     Test / scalaJSLinkerConfig ~= { _.withModuleKind(ModuleKind.CommonJSModule) },
     Test / jsEnv := new org.scalajs.jsenv.nodejs.NodeJSEnv(),
-    Test / npmDependencies ++= Seq(
-      "cross-fetch" -> "3.1.4",
-    ),
   )
-  .enablePlugins(ScalaJSBundlerPlugin)
+  .enablePlugins(ScalaJSPlugin)
   .dependsOn(`scalajs-stubs`)
 
 lazy val `scheduled-maintenance-root` = (project in file("."))
