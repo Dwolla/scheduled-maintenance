@@ -1,6 +1,6 @@
 stages:
   build:
-    nodeLabel: nvm-sbt
+    nodeLabel: nvm-sbt-jdk17
     steps:
       - |
         set +x
@@ -15,7 +15,7 @@ stages:
 # the second approval) and confirm the Prod deploy in Jenkins. To end it, run
 # the "End Scheduled Maintenance" job, then comment the stage out again.
 #  deployProd:
-#    nodeLabel: nvm-sbt-deployer
+#    nodeLabel: nvm-sbt-jdk17-deployer
 #    secrets:
 #      CLOUDFLARE_AUTH_KEY: scheduled-maintenance/cloudflare-api-key
 #      CLOUDFLARE_AUTH_EMAIL: scheduled-maintenance/cloudflare-email-address
@@ -31,7 +31,7 @@ stages:
 #        sbt deploy
 additionalJobs:
   - name: End Scheduled Maintenance
-    nodeLabel: nvm-sbt-deployer
+    nodeLabel: nvm-sbt-jdk17-deployer
     checkout: true
     secrets:
       CLOUDFLARE_AUTH_KEY: scheduled-maintenance/cloudflare-api-key
