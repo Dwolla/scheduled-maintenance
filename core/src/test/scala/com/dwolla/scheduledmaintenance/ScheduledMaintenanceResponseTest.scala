@@ -10,7 +10,7 @@ import java.time.Instant
 import java.time.format.DateTimeFormatter
 import scala.scalajs.js
 
-class ScheduledMaintenanceResponseTest extends munit.FunSuite with FetchPolyfill {
+class ScheduledMaintenanceResponseTest extends munit.FunSuite {
 
   private val defaultRequest =
     new Request("https://hydragents.xyz/test", new RequestInit() {

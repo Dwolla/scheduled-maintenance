@@ -1,6 +1,6 @@
 stages:
   build:
-    nodeLabel: nvm-sbt
+    nodeLabel: nvm-sbt-jdk17
     steps:
       - |
         set +x
@@ -10,8 +10,12 @@ stages:
         sbt test
     filesToStash:
       - '**'
-#  deployUat:
-#    nodeLabel: nvm-sbt-deployer
+# This stage puts every route listed in serverless.yml into maintenance (503).
+# To start maintenance, uncomment it in a reviewed pull request (the review is
+# the second approval) and confirm the Prod deploy in Jenkins. To end it, run
+# the "End Scheduled Maintenance" job, then comment the stage out again.
+#  deployProd:
+#    nodeLabel: nvm-sbt-jdk17-deployer
 #    secrets:
 #      CLOUDFLARE_AUTH_KEY: scheduled-maintenance/cloudflare-api-key
 #      CLOUDFLARE_AUTH_EMAIL: scheduled-maintenance/cloudflare-email-address
@@ -23,26 +27,11 @@ stages:
 #        . ${NVM_DIR}/nvm.sh --no-use
 #        nvm install
 #        set -x
-#        npm install -g serverless serverless-cloudflare-workers
+#        npm install -g serverless@3.40.0 serverless-cloudflare-workers
 #        sbt deploy
-  deployProd:
-    nodeLabel: nvm-sbt-deployer
-    secrets:
-      CLOUDFLARE_AUTH_KEY: scheduled-maintenance/cloudflare-api-key
-      CLOUDFLARE_AUTH_EMAIL: scheduled-maintenance/cloudflare-email-address
-      CLOUDFLARE_ACCOUNT_ID: scheduled-maintenance/cloudflare-account
-      CLOUDFLARE_ZONE_ID: scheduled-maintenance/cloudflare-zone
-    steps:
-      - |
-        set +x
-        . ${NVM_DIR}/nvm.sh --no-use
-        nvm install
-        set -x
-        npm install -g serverless serverless-cloudflare-workers
-        sbt deploy
 additionalJobs:
   - name: End Scheduled Maintenance
-    nodeLabel: nvm-sbt-deployer
+    nodeLabel: nvm-sbt-jdk17-deployer
     checkout: true
     secrets:
       CLOUDFLARE_AUTH_KEY: scheduled-maintenance/cloudflare-api-key
@@ -55,5 +44,5 @@ additionalJobs:
         . ${NVM_DIR}/nvm.sh --no-use
         nvm install
         set -x
-        npm install -g serverless serverless-cloudflare-workers
+        npm install -g serverless@3.40.0 serverless-cloudflare-workers
         sbt remove
